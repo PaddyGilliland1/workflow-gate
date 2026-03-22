@@ -93,7 +93,7 @@ def record_commit(commit_hash: str, ado_id: str | None = None) -> str:
 
     Args:
         commit_hash: The git commit hash
-        ado_id: The ADO work item ID (e.g., "ADO-30897")
+        ado_id: The ADO work item ID (e.g., "ADO-12345")
     """
     result = manager.record_commit(commit_hash, ado_id)
     return json.dumps(result, indent=2)

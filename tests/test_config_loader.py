@@ -41,13 +41,13 @@ def test_missing_file_returns_default(tmp_path: Path):
     assert config.gates == []
 
 
-def test_full_aeye_config(tmp_path: Path):
-    """Test loading a realistic aeye-style config."""
+def test_full_multistack_config(tmp_path: Path):
+    """Test loading a realistic multi-stack project config."""
     config_file = tmp_path / "workflow-steps.json"
     config_file.write_text(
         json.dumps(
             {
-                "project": "aeye",
+                "project": "my-app",
                 "gates": [
                     {
                         "gate_id": "pre_code",
@@ -105,6 +105,6 @@ def test_full_aeye_config(tmp_path: Path):
         )
     )
     config = load_config(config_file)
-    assert config.project == "aeye"
+    assert config.project == "my-app"
     assert len(config.gates) == 3
     assert config.gates[2].blocking is False

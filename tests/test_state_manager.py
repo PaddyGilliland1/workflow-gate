@@ -213,7 +213,7 @@ class TestRecordCommit:
         manager.complete_step("tests_passed")
         manager.complete_step("ado_id_in_message")
 
-        result = manager.record_commit("abc1234", "ADO-30897")
+        result = manager.record_commit("abc1234", "ADO-12345")
         assert result["commit"] == "abc1234"
         assert result["pre_commit_reset"] is True
         assert result["closeout_pending"] is True

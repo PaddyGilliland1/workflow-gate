@@ -66,16 +66,16 @@ def test_session_state_defaults():
 
 
 def test_session_state_serialisation():
-    session = SessionState(session_id="test123", project="aeye")
+    session = SessionState(session_id="test123", project="my-project")
     data = session.model_dump(mode="json")
     restored = SessionState.model_validate(data)
     assert restored.session_id == "test123"
-    assert restored.project == "aeye"
+    assert restored.project == "my-project"
 
 
 def test_workflow_config_validation():
     config = WorkflowConfig(
-        project="aeye",
+        project="my-project",
         gates=[
             GateDefinition(
                 gate_id=GateId.PRE_CODE,
@@ -90,7 +90,7 @@ def test_workflow_config_validation():
             ),
         ],
     )
-    assert config.project == "aeye"
+    assert config.project == "my-project"
     assert len(config.gates) == 1
     assert len(config.gates[0].steps) == 1
     assert config.gates[0].steps[0].mandatory is True
