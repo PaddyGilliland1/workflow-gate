@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # debug-warning.sh — Warns about debug statements in edited files
+# PostToolUse hook — advisory only (always exit 0)
+# Reads tool input from stdin JSON
 set -euo pipefail
 
-FILE_PATH="${1:-}"
+# Read stdin (hook input JSON)
+INPUT=$(cat)
+
+# Extract file path from tool_input
+FILE_PATH=$(echo "$INPUT" | python3 -c "import json,sys; data=json.load(sys.stdin); print(data.get('tool_input',{}).get('file_path',''))" 2>/dev/null || echo "")
 
 if [[ -z "$FILE_PATH" ]] || [[ ! -f "$FILE_PATH" ]]; then
     exit 0

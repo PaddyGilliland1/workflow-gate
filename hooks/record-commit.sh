@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # record-commit.sh — Post-commit hook to reset pre-commit gate
+# PostToolUse hook — always exit 0 (advisory)
+# Reads tool input from stdin JSON
 set -euo pipefail
 
-STATE_FILE="${WFGATE_PROJECT_DIR:-.}/.workflow-gate-state.json"
+PROJECT_DIR="${1:-${WFGATE_PROJECT_DIR:-.}}"
+STATE_FILE="${PROJECT_DIR}/.workflow-gate-state.json"
 
 if [[ ! -f "$STATE_FILE" ]]; then
     exit 0

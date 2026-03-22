@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # push-reminder.sh — Reminds to review changes before git push
+# PreToolUse hook — advisory only (always exit 0)
+# Reads tool input from stdin JSON
 set -euo pipefail
 
-COMMAND="${TOOL_INPUT:-}"
+# Read stdin (hook input JSON)
+INPUT=$(cat)
+
+# Extract command from tool_input
+COMMAND=$(echo "$INPUT" | python3 -c "import json,sys; data=json.load(sys.stdin); print(data.get('tool_input',{}).get('command',''))" 2>/dev/null || echo "")
 
 if echo "$COMMAND" | grep -qE 'git\s+push'; then
     echo "REMINDER: Ensure all tests pass and /prebuild has been run before pushing." >&2
