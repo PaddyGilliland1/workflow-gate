@@ -1,0 +1,62 @@
+{
+    "project": "my-project",
+    "version": "1.0.0",
+    "gates": [
+        {
+            "gate_id": "pre_code",
+            "description": "Session setup — must complete before any Write/Edit",
+            "blocking": true,
+            "steps": [
+                {
+                    "step_id": "configs_read",
+                    "description": "Read project configuration files",
+                    "mandatory": true
+                },
+                {
+                    "step_id": "git_status_checked",
+                    "description": "Check git status and recent history",
+                    "mandatory": true
+                },
+                {
+                    "step_id": "work_item_selected",
+                    "description": "Select a work item / issue to work on",
+                    "mandatory": true
+                }
+            ]
+        },
+        {
+            "gate_id": "pre_commit",
+            "description": "Validation — must complete before any git commit",
+            "blocking": true,
+            "steps": [
+                {
+                    "step_id": "tests_passed",
+                    "description": "Test suite passes",
+                    "mandatory": true
+                },
+                {
+                    "step_id": "issue_id_in_message",
+                    "description": "Commit message references an issue/ticket",
+                    "mandatory": true
+                }
+            ]
+        },
+        {
+            "gate_id": "post_commit",
+            "description": "Closeout — advisory reminders after commit",
+            "blocking": false,
+            "steps": [
+                {
+                    "step_id": "issue_updated",
+                    "description": "Work item / issue state updated",
+                    "mandatory": false
+                },
+                {
+                    "step_id": "pushed_to_remote",
+                    "description": "Code pushed to remote",
+                    "mandatory": false
+                }
+            ]
+        }
+    ]
+}
